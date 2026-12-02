@@ -1,0 +1,23 @@
+name: Mon Pipeline TP
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tester-variables:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Afficher mes variables
+        env:
+          MESSAGE_LOCAL: "Bonjour depuis le YAML"
+          MON_USER: ${{ vars.USER }}
+          MON_MDP: ${{ secrets.PASSWORD }}
+        run: |
+          echo "Variable YAML : $MESSAGE_LOCAL"
+          echo "Variable GitHub : $MON_USER"
+          echo "Secret GitHub : $MON_MDP"
